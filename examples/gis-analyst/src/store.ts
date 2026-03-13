@@ -39,6 +39,7 @@ import {
   KeplerSidePanelLayerManager,
 } from './components/KeplerSidePanels';
 import {SqlEditorPanel} from './components/SqlEditorPanel';
+import {createAnthropic} from '@ai-sdk/anthropic';
 import {AI_SETTINGS} from './config';
 import {createGisInstructions} from './instructions';
 import {createFilterMapTool} from './tools/filterMapTool';
@@ -182,6 +183,23 @@ export const {roomStore, useRoomStore} = createRoomStore<RoomState>(
         } satisfies AiSliceConfig),
 
         getInstructions: () => createGisInstructions(store),
+
+        getCustomModel: () => {
+          const state = store.getState();
+          const session = state.ai.config.sessions.find(
+            (s) => s.id === state.ai.config.currentSessionId,
+          );
+          if (!session || session.modelProvider !== 'anthropic')
+            return undefined;
+
+          const apiKey = state.ai.getApiKeyFromSettings();
+          const anthropic = createAnthropic({
+            apiKey,
+            baseURL: '/api/proxy/anthropic/v1',
+            dangerouslyAllowBrowser: true, // requests go to local proxy, not Anthropic directly
+          });
+          return anthropic(session.model);
+        },
 
         tools: {
           ...createDefaultAiTools(store, {query: {}}),

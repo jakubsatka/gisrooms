@@ -8,6 +8,38 @@ import tailwindcss from '@tailwindcss/vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      '/api/proxy/openai': {
+        target: 'https://api.openai.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace('/api/proxy/openai', ''),
+      },
+      '/api/proxy/anthropic': {
+        target: 'https://api.anthropic.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace('/api/proxy/anthropic', ''),
+        configure: (proxy) => {
+          // Anthropic rejects requests that carry an Origin header (CORS browser detection).
+          // Since we proxy server-side, strip Origin so Anthropic treats it as a server request.
+          proxy.on('proxyReq', (proxyReq) => {
+            proxyReq.removeHeader('origin');
+            proxyReq.removeHeader('referer');
+          });
+        },
+      },
+      '/api/proxy/google': {
+        target: 'https://generativelanguage.googleapis.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace('/api/proxy/google', ''),
+      },
+      '/api/proxy/deepseek': {
+        target: 'https://api.deepseek.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace('/api/proxy/deepseek', ''),
+      },
+    },
+  },
   resolve: {
     alias: (() => {
       const aliases: any[] = [];
@@ -37,6 +69,7 @@ export default defineConfig({
     minify: false,
   },
   optimizeDeps: {
+    include: ['@ai-sdk/anthropic'],
     esbuildOptions: {
       plugins: [
         // See https://github.com/bvaughn/react-virtualized/issues/1722#issuecomment-1911672178

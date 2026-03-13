@@ -3,11 +3,11 @@ import {AiSettingsSliceConfig} from '@sqlrooms/ai';
 export const OLLAMA_DEFAULT_BASE_URL = 'http://localhost:11434/v1';
 
 export const PROVIDER_DEFAULT_BASE_URLS = {
-  openai: 'https://api.openai.com/v1',
-  anthropic: 'https://api.anthropic.com/v1',
-  google: 'https://generativelanguage.googleapis.com/v1beta',
-  deepseek: 'https://api.deepseek.com/v1',
-  ollama: OLLAMA_DEFAULT_BASE_URL,
+  openai: '/api/proxy/openai/v1',
+  anthropic: '/api/proxy/anthropic/v1',
+  google: '/api/proxy/google/v1beta/openai', // OpenAI-compatible Gemini endpoint
+  deepseek: '/api/proxy/deepseek/v1',
+  ollama: OLLAMA_DEFAULT_BASE_URL, // stays as direct localhost
 } as const;
 
 export const LLM_MODELS = [
