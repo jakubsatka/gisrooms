@@ -86,13 +86,13 @@ export const {roomStore, useRoomStore} = createRoomStore<RoomState>(
               first: RoomPanelTypes.enum['data'],
               second: {
                 direction: 'row',
-                first: MAIN_VIEW,
-                second: {
+                first: {
                   direction: 'column',
-                  first: RoomPanelTypes.enum['ai-chat'],
+                  first: MAIN_VIEW,
                   second: RoomPanelTypes.enum['sql-editor'],
-                  splitPercentage: 60,
+                  splitPercentage: 65,
                 },
+                second: RoomPanelTypes.enum['ai-chat'],
                 splitPercentage: 60,
               },
               splitPercentage: 22,
