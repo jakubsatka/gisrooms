@@ -41,7 +41,9 @@ import {
 import {SqlEditorPanel} from './components/SqlEditorPanel';
 import {AI_SETTINGS} from './config';
 import {createGisInstructions} from './instructions';
+import {createFilterMapTool} from './tools/filterMapTool';
 import {createIntrospectSchemaTool} from './tools/introspectSchemaTool';
+import {createStyleLayerTool} from './tools/styleLayerTool';
 import {createUpdateMapTool} from './tools/updateMapTool';
 
 export const RoomPanelTypes = z.enum([
@@ -185,6 +187,8 @@ export const {roomStore, useRoomStore} = createRoomStore<RoomState>(
           ...createDefaultAiTools(store, {query: {}}),
           introspect_schema: createIntrospectSchemaTool(store),
           update_map: createUpdateMapTool(store),
+          filter_map: createFilterMapTool(store),
+          style_layer: createStyleLayerTool(store),
         },
       })(set, get, store),
 
