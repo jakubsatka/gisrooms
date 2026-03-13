@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@sqlrooms/ai": "workspace:*",
-    "@sqlrooms/ai-settings": "workspace:*",
     "@sqlrooms/dropzone": "workspace:*",
     "@sqlrooms/duckdb": "workspace:*",
     "@sqlrooms/kepler": "workspace:*",
